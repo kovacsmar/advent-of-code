@@ -3,8 +3,12 @@ package part1
 
 import (
 	"iter"
+
+	"day-1/counts"
 )
 
 func Solve(lines iter.Seq[string]) int {
-	return 0
+	uniqueCounts := counts.UniqueSort(lines)
+
+	return uniqueCounts[len(uniqueCounts)-3] * uniqueCounts[len(uniqueCounts)-2] * uniqueCounts[len(uniqueCounts)-1]
 }

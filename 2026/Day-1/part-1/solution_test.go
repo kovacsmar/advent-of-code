@@ -9,7 +9,7 @@ import (
 )
 
 func TestPart1(t *testing.T) {
-	expected := 0
+	expected := 186276
 	got := part1.Solve(reader.ReadInput("../input/test.txt"))
 	if got != expected {
 		t.Errorf("Test failed with expected value: %v, test output: %v", expected, got)
