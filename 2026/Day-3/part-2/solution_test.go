@@ -1,17 +1,72 @@
 package part2_test
 
 import (
+	"strings"
 	"testing"
-
-	"day-3/reader"
 
 	part2 "day-3/part-2"
 )
 
 func TestPart2(t *testing.T) {
-	expected := 0
-	got := part2.Solve(reader.ReadInput("../input/test.txt"))
-	if got != expected {
-		t.Errorf("Test failed with expected value: %v, test output: %v", expected, got)
+	testCases := []struct {
+		desc     string
+		example  string
+		expected int
+	}{
+		{
+			desc:     "maps each contain one square/1",
+			example:  "#...#\n" + ".....\n" + ".....\n" + ".....\n" + " #...#",
+			expected: 1,
+		},
+		{
+			desc:     "maps each contain one square/2",
+			example:  ".#...\n" + "....#\n" + ".....\n" + "#....\n" + "...#.",
+			expected: 1,
+		},
+		{
+			desc:     "maps each contain one square/3",
+			example:  "..#..\n" + ".....\n" + "#...#\n" + ".....\n" + "..#..",
+			expected: 1,
+		},
+		{
+			desc:     "maps each contain one square/4",
+			example:  "....#..\n" + ".......\n" + "#......\n" + ".......\n" + "......#\n" + ".......\n" + "..#....\n",
+			expected: 1,
+		},
+		{
+			desc:     "maps each contain one square/5",
+			example:  "...#..\n" + "......\n" + "#.....\n" + " .....#\n" + "......\n" + "..#...",
+			expected: 1,
+		},
+		{
+			desc:     "maps each contain six square/1",
+			example:  "#..#..#\n" + ".......\n" + ".......\n" + "#..#..#\n" + ".......\n" + ".......\n" + "#..#..#\n",
+			expected: 6,
+		},
+		{
+			desc:     "maps each contain six square/2",
+			example:  "..#....\n" + "....#..\n" + ".#....#\n" + "...#...\n" + "#....#.\n" + "..#....\n" + "....#..\n",
+			expected: 6,
+		},
+		{
+			desc:     "map contains five squares",
+			example:  "#.###\n" + ".##.#\n" + "##.##\n" + ".#.#.\n" + ".##.#\n",
+			expected: 5,
+		},
+		{
+			desc:     "map contains 196 squares",
+			example:  "#######\n" + "#######\n" + "#######\n" + "#######\n" + "#######\n" + "#######\n" + "#######",
+			expected: 196,
+		},
+	}
+	for _, tC := range testCases {
+		t.Run(tC.desc, func(t *testing.T) {
+			got := part2.Solve(strings.FieldsSeq(tC.example))
+			if got != tC.expected {
+				t.Errorf("Test failed with expected value: %v, test output: %v", tC.expected, got)
+			} else {
+				t.Logf("Succeed with: %v", got)
+			}
+		})
 	}
 }
