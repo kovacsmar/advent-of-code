@@ -9,8 +9,8 @@ import (
 )
 
 func TestPart2(t *testing.T) {
-	expected := 0
-	got := part2.Solve(reader.ReadInput("../input/test.txt"))
+	expected := 16
+	got := part2.Solve(reader.ReadInput("../input/test2.txt"))
 	if got != expected {
 		t.Errorf("Test failed with expected value: %v, test output: %v", expected, got)
 	}
